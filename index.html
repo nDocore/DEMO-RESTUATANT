@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DEMO RESTUARANT - Premium Food Ordering</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo-wrap" onclick="app.router.navigate('home')">
+                <div class="logo-icon">อ</div>
+                <div class="logo-text font-bold">DEMO RESTUARANT</div>
+            </div>
+            <button class="cart-floating-btn" onclick="app.router.navigate('cart')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+                <span class="cart-badge-count" id="cart-badge">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main App Container -->
+    <main class="container" id="app-container">
+
+        <!-- View: Home (Menu Grid) -->
+        <div id="view-home" class="view-section active">
+
+            <!-- Store Cover Image -->
+            <div class="mb-8"
+                style="height: 240px; border-radius: var(--radius-lg); position: relative; background-color: #e5e7eb; overflow: hidden; box-shadow: var(--shadow-sm);">
+                <img id="store-cover-image" src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&q=80"
+                    alt="Restaurant Cover"
+                    style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease;"
+                    onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                <div
+                    style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.7), transparent); display: flex; align-items: flex-end; padding: 24px; pointer-events: none;">
+                    <h1
+                        style="color: white; font-size: 2rem; font-family: 'Poppins', sans-serif; margin: 0; font-weight: 700; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">
+                        DEMO RESTUARANT</h1>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h2 class="text-3xl tracking-tight">Discover Delicious Food</h2>
+                <p class="text-muted mt-2">Choose from our freshly prepared menu items.</p>
+            </div>
+            <div class="grid grid-cols-3 gap-6" id="menu-grid">
+                <!-- Rendered via JS -->
+            </div>
+        </div>
+
+        <!-- View: Cart -->
+        <div id="view-cart" class="view-section">
+            <div class="mb-6 flex justify-between items-center">
+                <h2 class="text-3xl tracking-tight">Your Cart</h2>
+                <button class="text-muted font-medium hover:text-main" onclick="app.router.navigate('home')">
+                    ← Continue Shopping
+                </button>
+            </div>
+
+            <div id="cart-empty-state" class="card p-8 text-center hidden mb-8">
+                <p class="text-muted mb-4 font-medium">Your cart is empty.</p>
+                <button class="btn btn-secondary" onclick="app.router.navigate('home')">Browse Menu</button>
+            </div>
+
+            <div id="cart-content" class="layout-sidebar hidden">
+                <div class="card flex-col" id="cart-items-container">
+                    <!-- Rendered via JS -->
+                </div>
+
+                <div>
+                    <div class="card p-6" style="position: sticky; top: 100px;">
+                        <h3 class="mb-4 text-xl border-b pb-4">Order Summary</h3>
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span id="cart-subtotal">฿0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Delivery Fee</span>
+                            <span class="text-success font-medium">Free</span>
+                        </div>
+                        <div class="summary-total">
+                            <span>Total</span>
+                            <span id="cart-total">฿0</span>
+                        </div>
+                        <button class="btn btn-primary w-full mt-6" onclick="app.router.navigate('checkout')">
+                            Proceed to Checkout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- View: Checkout -->
+        <div id="view-checkout" class="view-section">
+            <div class="mb-6 flex items-center gap-4">
+                <button class="btn btn-secondary" style="padding: 10px;" onclick="app.router.navigate('cart')">
+                    ←
+                </button>
+                <h2 class="text-3xl tracking-tight">Checkout Details</h2>
+            </div>
+
+            <div class="layout-sidebar">
+                <!-- Form -->
+                <div>
+                    <div class="card p-6 mb-6">
+                        <h3 class="mb-4 text-xl border-b pb-3">1. Delivery Address</h3>
+                        <form id="checkout-form" class="flex flex-col gap-4">
+                            <div>
+                                <label class="font-medium text-sm text-muted mb-2 block">Full Name *</label>
+                                <input type="text" id="cust-name" required placeholder="John Doe">
+                            </div>
+                            <div>
+                                <label class="font-medium text-sm text-muted mb-2 block">Phone Number *</label>
+                                <input type="tel" id="cust-phone" required placeholder="08X-XXX-XXXX">
+                            </div>
+                            <div>
+                                <label class="font-medium text-sm text-muted mb-2 block">Delivery Address *</label>
+                                <textarea id="cust-address" required rows="3"
+                                    placeholder="Apt, Street, City..."></textarea>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="card p-6">
+                        <h3 class="mb-4 text-xl border-b pb-3">2. Payment</h3>
+                        <div class="text-center p-6 bg-gray-50 rounded-md mb-6" style="background: #f9fafb;">
+                            <p class="text-sm font-medium mb-4">Scan QR to pay via PromptPay</p>
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=PROMPTPAY" alt="QR"
+                                class="mx-auto" style="margin: 0 auto; display: block; width: 150px;">
+                            <p class="mt-4 font-bold text-2xl text-primary" id="checkout-amount-display">฿0</p>
+                        </div>
+
+                        <div>
+                            <label class="font-medium text-sm text-muted mb-2 block">Upload Payment Slip *</label>
+
+                            <div id="slip-upload-area" class="upload-area">
+                                <p class="font-medium text-muted">Click to select slip image</p>
+                                <input type="file" id="slip-input" accept="image/*" class="hidden">
+                            </div>
+
+                            <div id="slip-preview-area" class="hidden mt-4">
+                                <div class="slip-preview-box">
+                                    <img id="slip-preview-img" class="slip-preview-img">
+                                    <button id="slip-remove-btn" class="slip-remove">✕</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-right mt-6">
+                        <button id="btn-submit-order" class="btn btn-primary"
+                            style="padding: 16px 32px; font-size: 1.1rem;">
+                            Confirm & Submit Order
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sticky Summary -->
+                <div>
+                    <div class="card p-6" style="position: sticky; top: 100px;">
+                        <h3 class="mb-4 text-xl border-b pb-4">Your Items</h3>
+                        <div id="checkout-items-list" class="mb-4 flex flex-col gap-2">
+                            <!-- Rendered via JS -->
+                        </div>
+                        <div class="summary-total">
+                            <span>Total</span>
+                            <span id="checkout-total-val">฿0</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <div id="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Admin - DEMO RESTUARANT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Login Overlay -->
+    <div id="admin-login-view" class="view-section active"
+        style="min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #f3f4f6; padding: 0;">
+        <div class="card p-8" style="max-width: 400px; width: 100%;">
+            <div class="text-center mb-6">
+                <div class="logo-icon mx-auto mb-4" style="margin: 0 auto;">A</div>
+                <h2 class="text-2xl">Admin Login</h2>
+                <p class="text-muted text-sm mt-1">Enter password to access dashboard</p>
+            </div>
+            <input type="password" id="admin-password" placeholder="Password" class="mb-4 text-center"
+                style="font-size: 1.2rem; letter-spacing: 0.2rem;">
+            <button id="btn-login" class="btn btn-primary w-full">Access Panel</button>
+            <div class="text-center mt-4">
+                <a href="index.html" class="text-sm text-muted font-medium hover:text-main">← Back to Website</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Layout -->
+    <div id="admin-dashboard-view" class="admin-layout hidden">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="p-6 border-b" style="border-color: var(--border-color);">
+                <h1 class="text-xl font-bold">Admin Panel</h1>
+            </div>
+            <nav class="admin-nav" id="admin-nav">
+                <button class="admin-nav-item active" data-tab="orders">Orders Management</button>
+                <button class="admin-nav-item" data-tab="menu">Menu Management</button>
+            </nav>
+            <div class="p-4 border-t" style="border-color: var(--border-color);">
+                <button id="btn-logout" class="btn btn-secondary w-full text-danger">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+
+            <!-- Orders Tab -->
+            <div id="tab-orders" class="admin-tab-content">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl">Incoming Orders</h2>
+                    <button class="btn btn-secondary" onclick="app.admin.renderOrders()">Refresh</button>
+                </div>
+
+                <div class="card table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID / Date</th>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th class="text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-orders-tbody">
+                            <!-- Rendered via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Menu Management Tab -->
+            <div id="tab-menu" class="admin-tab-content hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl">Menu Items</h2>
+                    <button class="btn btn-primary" onclick="app.admin.openMenuModal()">Add New Item</button>
+                </div>
+
+                <div class="card table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th width="80">Image</th>
+                                <th>Name</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th class="text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-menu-tbody">
+                            <!-- Rendered via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Menu Form Modal -->
+    <div id="modal-menu" class="modal-overlay">
+        <div class="modal-content">
+            <h3 class="text-xl mb-4 border-b pb-3" id="menu-modal-title">Add Menu Item</h3>
+            <form id="menu-form" class="flex flex-col gap-4">
+                <input type="hidden" id="menu-id">
+                <div>
+                    <label class="font-medium text-sm text-muted mb-1 block">Menu Name</label>
+                    <input type="text" id="menu-name" required placeholder="e.g. Classic Burger">
+                </div>
+                <div>
+                    <label class="font-medium text-sm text-muted mb-1 block">Price (฿)</label>
+                    <input type="number" id="menu-price" required min="0" placeholder="0">
+                </div>
+                <div>
+                    <label class="font-medium text-sm text-muted mb-1 block">Menu Image</label>
+                    <input type="file" id="menu-image-input" accept="image/*">
+                    <input type="hidden" id="menu-image-base64">
+                    <img id="menu-image-preview" class="hidden mt-2 rounded-sm" style="max-height: 100px; width: auto;">
+                </div>
+                <div class="flex items-center gap-2 mt-2">
+                    <input type="checkbox" id="menu-available" checked style="width: auto;">
+                    <label for="menu-available" class="font-medium">Available for order</label>
+                </div>
+
+                <div class="flex gap-2 justify-end mt-4 pt-4 border-t border-gray-100">
+                    <button type="button" class="btn btn-secondary" onclick="app.admin.closeModals()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Item</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Slip Preview Modal -->
+    <div id="modal-slip" class="modal-overlay">
+        <div class="modal-content" style="max-width: 400px; text-align: center;">
+            <h3 class="text-xl mb-4 border-b pb-3 text-left">Payment Slip</h3>
+            <img id="modal-slip-img" src=""
+                style="width: 100%; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+            <button class="btn btn-secondary w-full mt-4" onclick="app.admin.closeModals()">Close</button>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
